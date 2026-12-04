@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rich-black: #111214;
+  --color-graphite: #25272B;
+  --color-golden-yellow: #F5B91B;
+  --color-on-golden: #191A1D;
+  --color-champagne-gold: #D9A441;
+  --color-golden-tint: #FFF8E6;
+  --color-golden-border: #EED58F;
+  --color-primary: #111214;
+  --color-on-primary: #FFFFFF;
+  --color-surface: #F7F7F5;
+  --color-on-surface: #191A1D;
+  --color-surface-primary: #FFFFFF;
+  --color-on-surface-primary: #191A1D;
+  --color-surface-secondary: #F1F2F3;
+  --color-on-surface-secondary: #191A1D;
+  --color-selected-bg: #FFF8E6;
+  --color-on-selected-bg: #191A1D;
+  --color-text-primary: #191A1D;
+  --color-text-secondary: #6A6E77;
+  --color-text-muted: #9A9DA4;
+  --color-border-default: #E5E5E2;
+  --color-border-subtle: #EEEEEC;
+  --color-sidebar-bg: #111214;
+  --color-sidebar-hover: #1C1E22;
+  --color-sidebar-active: #25272B;
+  --color-sidebar-border: #25272B;
+  --color-sidebar-text: #E4E5E7;
+  --color-sidebar-muted: #9A9DA4;
+  --color-success: #247C63;
+  --color-success-bg: #EAF5F1;
+  --color-warning: #936A26;
+  --color-warning-bg: #FDF6E7;
+  --color-error: #A4574F;
+  --color-error-bg: #FAEEED;
+  --color-info: #4A669C;
+  --color-info-bg: #EEF2F9;
+
+  --font-display: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+  --font-headline: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+  --font-title: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+  --font-label: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono-ui), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-color: #F7F7F5;
+    color: #191A1D;
+    font-family: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for workspace panes */
+.athenia-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.athenia-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.athenia-scroll::-webkit-scrollbar-thumb {
+  background: #D8D8D4;
+  border-radius: 9999px;
+}
+
+.athenia-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B8B8B2;
+}

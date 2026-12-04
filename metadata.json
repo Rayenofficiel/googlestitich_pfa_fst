@@ -1,0 +1,6 @@
+{
+  "name": "Athenia — Student Learning Dashboard",
+  "description": "AI-assisted academic workspace, course library, targeted quizzes, and personalized study planner for university students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

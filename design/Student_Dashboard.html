@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — Athenia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ba66b134433760f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rich-black': '#111214',
+        'graphite': '#25272B',
+        'golden-yellow': '#F5B91B',
+        'on-golden': '#191A1D',
+        'champagne-gold': '#D9A441',
+        'golden-tint': '#FFF8E6',
+        'golden-border': '#EED58F',
+        'primary': '#111214',
+        'on-primary': '#FFFFFF',
+        'surface': '#F7F7F5',
+        'on-surface': '#191A1D',
+        'surface-primary': '#FFFFFF',
+        'on-surface-primary': '#191A1D',
+        'surface-secondary': '#F1F2F3',
+        'on-surface-secondary': '#191A1D',
+        'selected-bg': '#FFF8E6',
+        'on-selected-bg': '#191A1D',
+        'text-primary': '#191A1D',
+        'text-secondary': '#6A6E77',
+        'text-muted': '#9A9DA4',
+        'border-default': '#E5E5E2',
+        'border-subtle': '#EEEEEC',
+        'sidebar-bg': '#111214',
+        'sidebar-hover': '#1C1E22',
+        'sidebar-active': '#25272B',
+        'sidebar-border': '#25272B',
+        'sidebar-text': '#E4E5E7',
+        'sidebar-muted': '#9A9DA4',
+        'success': '#247C63',
+        'success-bg': '#EAF5F1',
+        'warning': '#936A26',
+        'warning-bg': '#FDF6E7',
+        'error': '#A4574F',
+        'error-bg': '#FAEEED',
+        'info': '#4A669C',
+        'info-bg': '#EEF2F9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Persistent Dark Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-sidebar-bg border-r border-sidebar-border hidden lg:flex flex-col justify-between">
+      <div>
+        <div class="h-14 px-4 flex items-center gap-2.5 border-b border-sidebar-border">
+          <div class="w-7 h-7 rounded bg-golden-yellow text-on-golden flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Athenia</span>
+        </div>
+
+        <nav aria-label="Primary" class="px-3 py-4 flex flex-col gap-1">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-sidebar-active text-on-primary">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-golden-yellow shrink-0"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-golden-yellow ml-auto"></span>
+          </a>
+          <a href="../my-courses/MyCourses.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-sidebar-text hover:bg-sidebar-hover hover:text-on-primary transition-colors duration-state-change">
+            <i data-lucide="folder-open" class="w-4 h-4 shrink-0"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Courses</span>
+          </a>
+          <a href="../ai-study-workspace/AIStudyWorkspace.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-sidebar-text hover:bg-sidebar-hover hover:text-on-primary transition-colors duration-state-change">
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Study Workspace</span>
+          </a>
+          <a href="../quiz-center/QuizCenter.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-sidebar-text hover:bg-sidebar-hover hover:text-on-primary transition-colors duration-state-change">
+            <i data-lucide="check-square" class="w-4 h-4 shrink-0"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Quiz Center</span>
+          </a>
+          <a href="../learning-analytics/LearningAnalytics.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-sidebar-text hover:bg-sidebar-hover hover:text-on-primary transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Learning Analytics</span>
+          </a>
+          <a href="../personalized-study-plan/PersonalizedStudyPlan.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-sidebar-text hover:bg-sidebar-hover hover:text-on-primary transition-colors duration-state-change">
+            <i data-lucide="calendar-check" class="w-4 h-4 shrink-0"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Study Plan</span>
+          </a>
+          <a href="../settings-profile/SettingsProfile.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-sidebar-text hover:bg-sidebar-hover hover:text-on-primary transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-sidebar-border">
+        <a href="../settings-profile/SettingsProfile.html" class="flex items-center gap-2.5 px-2 py-2 rounded hover:bg-sidebar-hover transition-colors duration-state-change">
+          <div class="w-8 h-8 rounded bg-graphite text-golden-yellow flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">CM</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary truncate">Clara Moreau</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted truncate">M.Sc. Computer Science</p>
+          </div>
+          <i data-lucide="chevrons-up-down" class="w-4 h-4 text-sidebar-muted shrink-0"></i>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Navigation Bar -->
+      <header class="h-14 bg-surface-primary border-b border-border-default px-6 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-border-default text-text-primary">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Dashboard</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative hidden md:flex items-center w-64">
+            <i data-lucide="search" class="w-4 h-4 text-text-muted absolute left-3 pointer-events-none"></i>
+            <input type="search" placeholder="Search courses, PDFs, concepts..." class="w-full pl-9 pr-10 py-1.5 rounded bg-surface-secondary border border-border-subtle text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:bg-surface-primary focus:border-primary">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary absolute right-2.5 pointer-events-none">⌘K</span>
+          </div>
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded border border-border-default bg-surface-primary text-text-secondary hover:text-text-primary hover:bg-surface-secondary transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="w-2 h-2 rounded-full bg-golden-yellow absolute top-1.5 right-1.5"></span>
+          </button>
+          <a href="../settings-profile/SettingsProfile.html" aria-label="Clara Moreau profile" class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span data-design-text-token="label-md" class="font-label text-label-md">CM</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 p-6 lg:p-8 max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Welcome & Primary Action -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Welcome back, Clara</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-1">Fall Semester · 4 active courses, 39 indexed PDFs, and 2 priority concepts for review.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../my-courses/MyCourses.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-surface-primary border border-border-default text-text-primary hover:bg-surface-secondary transition-colors duration-state-change">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload PDF</span>
+            </a>
+            <a href="../ai-study-workspace/AIStudyWorkspace.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-golden-yellow text-on-golden hover:bg-champagne-gold transition-colors duration-state-change">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Study Workspace</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Learning Overview Metrics -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="bg-surface-primary border border-border-default rounded-lg p-5 flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Overall Mastery</span>
+            <div class="flex items-baseline justify-between mt-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary tabular-nums">78.4%</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">+4.2% this week</span>
+            </div>
+          </div>
+          <div class="bg-surface-primary border border-border-default rounded-lg p-5 flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Weekly Study Time</span>
+            <div class="flex items-baseline justify-between mt-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary tabular-nums">14h 20m</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary tabular-nums">Goal: 16h</span>
+            </div>
+          </div>
+          <div class="bg-surface-primary border border-border-default rounded-lg p-5 flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Concepts Mastered</span>
+            <div class="flex items-baseline justify-between mt-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary tabular-nums">34 / 48</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary tabular-nums">71%</span>
+            </div>
+          </div>
+          <div class="bg-surface-primary border border-border-default rounded-lg p-5 flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Quizzes Completed</span>
+            <div class="flex items-baseline justify-between mt-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary tabular-nums">12</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary tabular-nums">Avg 82%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Continue Learning + Recommended Next Activities -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <!-- Left 2 Columns: Continue Learning & Enrolled Courses -->
+          <div class="lg:col-span-2 flex flex-col gap-gutter-lg">
+            <!-- Continue Learning Spotlight -->
+            <div class="bg-surface-primary border border-border-default rounded-lg p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-golden-yellow"></span>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Continue Learning</h2>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CS 229 · Page 12 of 28</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded bg-selected-bg border border-golden-border">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded bg-surface-primary border border-border-default flex items-center justify-center shrink-0 text-text-primary">
+                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Lecture 08: Backpropagation &amp; Gradient Flow</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-0.5">Last session: Asked Athenia about Jacobian chain rule stability · 2 hours ago</p>
+                  </div>
+                </div>
+                <a href="../ai-study-workspace/AIStudyWorkspace.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-graphite transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Resume</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Enrolled Courses -->
+            <div class="bg-surface-primary border border-border-default rounded-lg p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Enrolled Courses</h2>
+                <a href="../my-courses/MyCourses.html" class="text-label-md font-label text-text-secondary hover:text-text-primary">View all courses</a>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <a href="../my-courses/MyCourses.html" class="p-4 rounded border border-border-default hover:border-graphite transition-colors duration-state-change flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CS 229</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary tabular-nums">78%</span>
+                  </div>
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Machine Learning &amp; Neural Networks</h3>
+                  <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden">
+                    <div class="h-full bg-golden-yellow rounded-full" style="width: 78%"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">12 PDFs · 14/18 concepts</span>
+                </a>
+
+                <a href="../my-courses/MyCourses.html" class="p-4 rounded border border-border-default hover:border-graphite transition-colors duration-state-change flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">MATH 240</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary tabular-nums">84%</span>
+                  </div>
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Linear Algebra &amp; Optimization</h3>
+                  <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 84%"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">9 PDFs · 11/13 concepts</span>
+                </a>
+
+                <a href="../my-courses/MyCourses.html" class="p-4 rounded border border-border-default hover:border-graphite transition-colors duration-state-change flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">STAT 310</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">62%</span>
+                  </div>
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Probability &amp; Bayesian Inference</h3>
+                  <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden">
+                    <div class="h-full bg-warning rounded-full" style="width: 62%"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">11 PDFs · 6/11 concepts</span>
+                </a>
+
+                <a href="../my-courses/MyCourses.html" class="p-4 rounded border border-border-default hover:border-graphite transition-colors duration-state-change flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CS 242</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">91%</span>
+                  </div>
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Distributed Systems</h3>
+                  <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 91%"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">7 PDFs · 8/9 concepts</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Weekly Study Activity & Recommended Next -->
+          <div class="flex flex-col gap-gutter-lg">
+            <!-- Weekly Study Activity -->
+            <div class="bg-surface-primary border border-border-default rounded-lg p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Weekly Activity</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">14.3h</span>
+              </div>
+              <div class="grid grid-cols-7 gap-2 items-end h-28 pt-4">
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div class="w-full bg-surface-secondary rounded-sm" style="height: 45%"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">M</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div class="w-full bg-surface-secondary rounded-sm" style="height: 70%"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">T</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div class="w-full bg-primary rounded-sm" style="height: 85%"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">W</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div class="w-full bg-surface-secondary rounded-sm" style="height: 55%"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">T</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div class="w-full bg-golden-yellow rounded-sm" style="height: 92%"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">F</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div class="w-full bg-surface-secondary rounded-sm" style="height: 30%"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">S</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div class="w-full bg-surface-secondary rounded-sm" style="height: 40%"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">S</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recommended Next Activities -->
+            <div class="bg-surface-primary border border-border-default rounded-lg p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Recommended Next</h2>
+                <a href="../personalized-study-plan/PersonalizedStudyPlan.html" class="text-label-md font-label text-text-secondary hover:text-text-primary">Study plan</a>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="p-3.5 rounded border border-border-default flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-error bg-error-bg px-2 py-0.5 rounded-full">High Priority</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">15 min</span>
+                  </div>
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Revise Conjugate Priors</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Low mastery (48%) across 5 quiz observations.</p>
+                  <a href="../quiz-center/QuizCenter.html" class="inline-flex items-center gap-1.5 text-label-md font-label text-text-primary hover:underline mt-1">
+                    <span>Take targeted 5-question quiz</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+
+                <div class="p-3.5 rounded border border-border-default flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-warning bg-warning-bg px-2 py-0.5 rounded-full">Medium</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">20 min</span>
+                  </div>
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Summarize Vanishing Gradients</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Pages 18–24 of Lecture 08 remain unread.</p>
+                  <a href="../ai-study-workspace/AIStudyWorkspace.html" class="inline-flex items-center gap-1.5 text-label-md font-label text-text-primary hover:underline mt-1">
+                    <span>Open in AI Workspace</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Documents -->
+        <section class="bg-surface-primary border border-border-default rounded-lg p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Recent Documents</h2>
+            <a href="../my-courses/MyCourses.html" class="text-label-md font-label text-text-secondary hover:text-text-primary">Document library</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle">
+                  <th class="pb-3 font-label text-label-md text-text-secondary">Document</th>
+                  <th class="pb-3 font-label text-label-md text-text-secondary">Course</th>
+                  <th class="pb-3 font-label text-label-md text-text-secondary">Status</th>
+                  <th class="pb-3 font-label text-label-md text-text-secondary">Last Opened</th>
+                  <th class="pb-3 font-label text-label-md text-text-secondary text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="flex items-center gap-2.5">
+                      <i data-lucide="file-text" class="w-4 h-4 text-text-secondary shrink-0"></i>
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Lecture_08_Backpropagation_and_Gradient_Flow.pdf</span>
+                    </div>
+                  </td>
+                  <td class="py-3 pr-4 font-mono text-mono-sm text-text-secondary">CS 229</td>
+                  <td class="py-3 pr-4">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-bg text-success font-label text-label-md">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success"></span>Ready
+                    </span>
+                  </td>
+                  <td class="py-3 pr-4 font-body text-body-sm text-text-secondary">2 hours ago</td>
+                  <td class="py-3 text-right">
+                    <a href="../ai-study-workspace/AIStudyWorkspace.html" class="font-label text-label-md text-text-primary hover:underline">Study</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="flex items-center gap-2.5">
+                      <i data-lucide="file-text" class="w-4 h-4 text-text-secondary shrink-0"></i>
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Ch04_Bayesian_Decision_Theory.pdf</span>
+                    </div>
+                  </td>
+                  <td class="py-3 pr-4 font-mono text-mono-sm text-text-secondary">STAT 310</td>
+                  <td class="py-3 pr-4">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-bg text-success font-label text-label-md">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success"></span>Ready
+                    </span>
+                  </td>
+                  <td class="py-3 pr-4 font-body text-body-sm text-text-secondary">Yesterday</td>
+                  <td class="py-3 text-right">
+                    <a href="../ai-study-workspace/AIStudyWorkspace.html" class="font-label text-label-md text-text-primary hover:underline">Study</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="flex items-center gap-2.5">
+                      <i data-lucide="file-text" class="w-4 h-4 text-text-secondary shrink-0"></i>
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">SVD_and_Low_Rank_Approximation.pdf</span>
+                    </div>
+                  </td>
+                  <td class="py-3 pr-4 font-mono text-mono-sm text-text-secondary">MATH 240</td>
+                  <td class="py-3 pr-4">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-bg text-warning font-label text-label-md">
+                      <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>Indexing
+                    </span>
+                  </td>
+                  <td class="py-3 pr-4 font-body text-body-sm text-text-secondary">Just now</td>
+                  <td class="py-3 text-right">
+                    <span class="font-label text-label-md text-text-secondary">Processing</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
